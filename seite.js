@@ -18,6 +18,8 @@ const reihe = document.querySelector('.fotos');
 if (reihe) {
   const texte = [...document.querySelectorAll('.musiker')];
   const namen = texte.map((t) => t.id);
+  // Sonst springt der Browser bei …#elton-john am Foto vorbei zum Text
+  texte.forEach((t) => { t.id = `text-${t.id}`; });
   const bilder = [...reihe.children];
   const wenigBewegung = matchMedia('(prefers-reduced-motion: reduce)');
   const titel = document.title;
