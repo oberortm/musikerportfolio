@@ -1,0 +1,242 @@
+@font-face {
+  font-family: Onest;
+  src: url(schrift/onest.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --grund: #f5f5f2;
+  --tinte: #16171a;
+  --leise: #55585f;
+  --flaeche: #e7e7e3;
+  --flaeche-hover: #dadad5;
+  --rand: max(clamp(20px, 7.8vw, 112px), (100vw - 1216px) / 2);
+  --luecke: clamp(12px, 2vw, 28px);
+  --radius: clamp(24px, 2vw, 28px);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grund);
+  color: var(--tinte);
+  font: 400 17px/1.5 Onest, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+main { flex: 1; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+
+.sprung {
+  position: absolute;
+  left: var(--rand);
+  top: -80px;
+  z-index: 3;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--tinte);
+  color: #fff;
+}
+.sprung:focus { top: 16px; }
+
+/* Kopf */
+.kopf {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--rand);
+  min-height: 84px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.kopf a { text-decoration: none; }
+.marke { font-size: inherit; font-weight: 600; }
+.marke a, .kopf nav a { display: flex; align-items: center; min-height: 44px; }
+.kopf nav { display: flex; flex: 1; align-items: center; }
+.kopf ul { display: flex; gap: 4px; margin: 0 auto; }
+.kopf ul a { padding: 0 16px; border-radius: 22px; color: var(--leise); white-space: nowrap; }
+.kopf ul a:hover { background: var(--flaeche); color: var(--tinte); }
+.kopf ul a[aria-current] { background: var(--tinte); color: #fff; }
+.kopf nav > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menue { display: none; }
+
+/* Fotos */
+.fotos {
+  position: relative;
+  display: flex;
+  gap: var(--luecke);
+  padding: 8px var(--rand);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--rand);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.fotos::-webkit-scrollbar { display: none; }
+.fotos:focus-visible { outline-offset: -3px; }
+.fotos figure {
+  position: relative;
+  flex: 0 0 calc(100vw - 2 * var(--rand));
+  height: clamp(280px, 100dvh - 400px, 500px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: var(--flaeche);
+}
+.js .fotos figure:not(.aktiv) { cursor: pointer; }
+.fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.foto-the-weeknd img { object-position: 50% 60%; }
+.foto-elton-john img { object-position: 50% 20%; }
+.nachweis { position: absolute; right: 16px; bottom: 14px; }
+.nachweis a {
+  position: relative;
+  display: block;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: rgb(0 0 0 / .66);
+  color: #fff;
+  font-size: 14px;
+  line-height: 28px;
+  text-decoration: none;
+}
+.nachweis a::after { content: ""; position: absolute; inset: -8px 0; }
+.nachweis a:hover { background: #000; }
+.nachweis a:focus-visible { outline-color: #fff; outline-offset: 2px; }
+
+/* Texte: mit Skript liegen alle fünf übereinander, ohne Skript untereinander */
+.texte { padding: 28px var(--rand) 40px; }
+.js .texte { display: grid; }
+.js .musiker { grid-area: 1 / 1; transition: opacity .25s; }
+.js .musiker:not(.aktiv) { opacity: 0; visibility: hidden; transition: none; }
+.musiker {
+  display: grid;
+  grid-template: "name bio songs" auto "tasten bio songs" 1fr / minmax(0, 520fr) minmax(0, 330fr) minmax(0, 306fr);
+  column-gap: 30px;
+  padding-bottom: 12px;
+}
+.musiker h2 {
+  grid-area: name;
+  margin: -2px 0 0 -4px;
+  font-size: clamp(50px, 6.4vw, 92px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.songs { grid-area: songs; }
+.songs li { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.songs small { display: block; font-size: 15px; line-height: 1.35; color: var(--leise); }
+.jahr { color: var(--leise); font-variant-numeric: tabular-nums; }
+.bio { grid-area: bio; }
+.links { display: flex; flex-wrap: wrap; column-gap: 20px; margin-top: 8px; }
+.links a { display: flex; align-items: center; min-height: 44px; text-underline-offset: 4px; text-decoration-color: #9b9da3; }
+.links a:hover { text-decoration-color: currentColor; }
+.tasten { grid-area: tasten; align-self: end; display: flex; align-items: center; gap: 10px; padding-top: 24px; }
+.tasten a {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--flaeche);
+}
+.tasten a:hover { background: var(--flaeche-hover); }
+.tasten .weiter { background: var(--tinte); color: #fff; }
+.tasten .weiter:hover { background: #3a3c42; }
+.tasten svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stand { margin-left: 10px; color: var(--leise); font-variant-numeric: tabular-nums; }
+
+/* Fuß */
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding: 16px var(--rand) 24px;
+  color: var(--leise);
+  font-size: 16px;
+}
+.fuss p { padding: 10px 0; }
+.fuss ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.fuss a { display: flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.fuss a:hover { color: var(--tinte); }
+
+/* Textseiten */
+.seite { padding: 40px var(--rand) 64px; }
+.seite > * { max-width: 680px; }
+.seite h1 { margin-left: -3px; font-size: clamp(40px, 6.4vw, 72px); font-weight: 600; line-height: 1.05; letter-spacing: -.04em; }
+.seite h2 { margin: 40px 0 8px; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+.seite p { margin-top: 12px; }
+.seite ul { margin-top: 12px; padding-left: 20px; list-style: disc; }
+.seite li { margin-top: 6px; }
+.seite a { text-underline-offset: 4px; overflow-wrap: anywhere; }
+.seite .quelle { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: start; max-width: 860px; margin-top: 32px; scroll-margin-top: 24px; }
+.quelle img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+.quelle h2 { margin: 0; }
+.quelle p { margin-top: 6px; }
+
+@media (max-width: 1080px) {
+  .js .menue {
+    display: block;
+    min-height: 44px;
+    margin-right: -12px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .js .menue:hover { background: var(--flaeche); }
+  .kopf { min-height: 64px; }
+  .kopf nav { flex: 1 0 100%; flex-direction: column; align-items: stretch; padding-bottom: 12px; }
+  .js .kopf nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 4px var(--rand) 24px;
+    background: var(--grund);
+    box-shadow: 0 24px 32px -16px rgb(0 0 0 / .25);
+  }
+  .js .menue[aria-expanded="false"] + nav { display: none; }
+  .kopf ul { flex-direction: column; margin: 0; }
+  .kopf ul a, .kopf nav > a { min-height: 48px; margin: 0 -16px; padding: 0 16px; }
+  .musiker {
+    grid-template: "name songs" auto "bio songs" auto "tasten songs" 1fr / minmax(0, 1fr) minmax(0, 306px);
+    column-gap: 40px;
+  }
+  .bio { margin-top: 16px; }
+}
+
+@media (max-width: 700px) {
+  :root { --rand: 20px; }
+  .fotos { padding-block: 4px; }
+  /* rechts schaut das nächste Foto herein */
+  .fotos figure { flex-basis: calc(100vw - 64px); height: min(114vw - 73px, 62dvh); scroll-snap-align: start; }
+  .nachweis { left: 10px; right: 10px; bottom: 10px; text-align: center; }
+  .nachweis a { padding: 3px 8px; font-size: 13px; line-height: 22px; }
+  .texte { padding-top: 18px; }
+  .musiker { grid-template: "name" "songs" "tasten" "bio" / minmax(0, 1fr); }
+  .musiker h2 { font-size: clamp(40px, 12.8vw, 60px); }
+  .songs { margin-top: 14px; }
+  .tasten { padding-top: 14px; }
+  .stand { order: -1; margin: 0 auto 0 0; }
+  .bio { margin-top: 20px; }
+  .seite { padding-top: 20px; }
+  .seite .quelle { grid-template-columns: 96px 1fr; gap: 16px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kopf ul a, .tasten a, .nachweis a { transition: background-color .15s, color .15s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .musiker { transition: none; }
+}

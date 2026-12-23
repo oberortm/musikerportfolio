@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f5f2">
+<title>Musikerportfolio</title>
+<meta name="description" content="Fünf Musiker, je fünf Songs: The Weeknd, Travis Scott, Lou Bega, Elton John und Coldplay.">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="preload" href="schrift/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script src="js.js"></script>
+<script src="seite.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<header class="kopf">
+  <h1 class="marke"><a href="index.html">Musikerportfolio</a></h1>
+  <button class="menue" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+  <nav id="menue" aria-label="Hauptmenü">
+    <ul>
+      <li><a href="#the-weeknd">The Weeknd</a></li>
+      <li><a href="#travis-scott">Travis Scott</a></li>
+      <li><a href="#lou-bega">Lou Bega</a></li>
+      <li><a href="#elton-john">Elton John</a></li>
+      <li><a href="#coldplay">Coldplay</a></li>
+    </ul>
+    <a href="impressum.html">Impressum</a>
+  </nav>
+</header>
+<main id="inhalt" tabindex="-1">
+<div class="fotos" role="group" aria-label="Fotos der fünf Musiker" tabindex="0">
+  <figure class="foto-the-weeknd">
+    <picture>
+      <source media="(max-width: 700px)" srcset="bilder/the-weeknd-hoch-780.webp" width="780" height="890">
+      <img src="bilder/the-weeknd-breit-1536.webp" srcset="bilder/the-weeknd-breit-960.webp 960w, bilder/the-weeknd-breit-1536.webp 1536w" sizes="(min-width: 1440px) 1216px, 85vw" width="1536" height="632" alt="The Weeknd singt mit erhobenem Arm vor rotem und violettem Licht" fetchpriority="high">
+    </picture>
+    <figcaption class="nachweis"><a href="bildnachweise.html#the-weeknd">Foto: Salandco, CC BY-SA 4.0, zugeschnitten</a></figcaption>
+  </figure>
+  <figure class="foto-travis-scott">
+    <picture>
+      <source media="(max-width: 700px)" srcset="bilder/travis-scott-hoch-780.webp" width="780" height="890">
+      <img src="bilder/travis-scott-breit-1536.webp" srcset="bilder/travis-scott-breit-960.webp 960w, bilder/travis-scott-breit-1536.webp 1536w" sizes="(min-width: 1440px) 1216px, 85vw" width="1536" height="632" alt="Travis Scott mit Kappe von der Seite, das Mikrofon am Mund" loading="lazy">
+    </picture>
+    <figcaption class="nachweis"><a href="bildnachweise.html#travis-scott">Foto: Frank Schwichtenberg, CC BY-SA 4.0, zugeschnitten</a></figcaption>
+  </figure>
+  <figure class="foto-lou-bega">
+    <picture>
+      <source media="(max-width: 700px)" srcset="bilder/lou-bega-hoch-780.webp" width="780" height="890">
+      <img src="bilder/lou-bega-breit-1536.webp" srcset="bilder/lou-bega-breit-960.webp 960w, bilder/lou-bega-breit-1536.webp 1536w" sizes="(min-width: 1440px) 1216px, 85vw" width="1536" height="632" alt="Lou Bega mit hellem Hut und blauem Sakko singt ins Mikrofon" loading="lazy">
+    </picture>
+    <figcaption class="nachweis"><a href="bildnachweise.html#lou-bega">Foto: Sven Mandel, CC BY-SA 4.0, zugeschnitten</a></figcaption>
+  </figure>
+  <figure class="foto-elton-john">
+    <picture>
+      <source media="(max-width: 700px)" srcset="bilder/elton-john-hoch-780.webp" width="780" height="890">
+      <img src="bilder/elton-john-breit-1536.webp" srcset="bilder/elton-john-breit-960.webp 960w, bilder/elton-john-breit-1536.webp 1536w" sizes="(min-width: 1440px) 1216px, 85vw" width="1536" height="632" alt="Elton John im goldenen Anzug neben dem Flügel, er zeigt ins Publikum" loading="lazy">
+    </picture>
+    <figcaption class="nachweis"><a href="bildnachweise.html#elton-john">Foto: Raph_PH, CC BY 2.0, zugeschnitten</a></figcaption>
+  </figure>
+  <figure class="foto-coldplay">
+    <picture>
+      <source media="(max-width: 700px)" srcset="bilder/coldplay-hoch-780.webp" width="780" height="890">
+      <img src="bilder/coldplay-breit-1536.webp" srcset="bilder/coldplay-breit-960.webp 960w, bilder/coldplay-breit-1536.webp 1536w" sizes="(min-width: 1440px) 1216px, 85vw" width="1536" height="632" alt="Chris Martin von Coldplay mit Gitarre vor einem Stadion voller Lichter" loading="lazy">
+    </picture>
+    <figcaption class="nachweis"><a href="bildnachweise.html#coldplay">Foto: Raph_PH, CC BY 2.0, zugeschnitten</a></figcaption>
+  </figure>
+</div>
+<div class="texte">
+  <section class="musiker" id="the-weeknd" aria-labelledby="name-the-weeknd">
+    <h2 id="name-the-weeknd" tabindex="-1">The Weeknd</h2>
+    <ol class="songs" aria-label="Fünf Songs">
+      <li><span>Blinding Lights</span> <span class="jahr">2019</span></li>
+      <li><span>Starboy</span> <span class="jahr">2016</span></li>
+      <li><span>Die For You</span> <span class="jahr">2016</span></li>
+      <li><span>Popular <small>mit Playboi Carti und Madonna</small></span> <span class="jahr">2023</span></li>
+      <li><span>One Of The Girls <small>mit JENNIE und Lily-Rose Depp</small></span> <span class="jahr">2023</span></li>
+    </ol>
+    <div class="tasten">
+      <a class="zurueck" href="#coldplay" aria-label="Zurück zu Coldplay"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <a class="weiter" href="#travis-scott" aria-label="Weiter zu Travis Scott"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <span class="stand">1 von 5</span>
+    </div>
+    <div class="bio">
+      <p>Abel Tesfaye kommt aus Toronto und stellte 2011 drei Mixtapes ins Netz. Acht Jahre später kam Blinding Lights, der erfolgreichste Song in der Geschichte der Billboard Hot 100.</p>
+      <ul class="links" aria-label="The Weeknd im Netz">
+        <li><a href="https://www.instagram.com/theweeknd/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@TheWeeknd" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/1Xyo4u8uXC1ZmMpatF05PJ" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="musiker" id="travis-scott" aria-labelledby="name-travis-scott">
+    <h2 id="name-travis-scott" tabindex="-1">Travis Scott</h2>
+    <ol class="songs" aria-label="Fünf Songs">
+      <li><span>FE!N <small>mit Playboi Carti</small></span> <span class="jahr">2023</span></li>
+      <li><span>I KNOW ?</span> <span class="jahr">2023</span></li>
+      <li><span>MY EYES</span> <span class="jahr">2023</span></li>
+      <li><span>goosebumps</span> <span class="jahr">2016</span></li>
+      <li><span>Trance <small>mit Metro Boomin und Young Thug</small></span> <span class="jahr">2022</span></li>
+    </ol>
+    <div class="tasten">
+      <a class="zurueck" href="#the-weeknd" aria-label="Zurück zu The Weeknd"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <a class="weiter" href="#lou-bega" aria-label="Weiter zu Lou Bega"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <span class="stand">2 von 5</span>
+    </div>
+    <div class="bio">
+      <p>Jacques Webster aus Houston benannte sein Album Astroworld nach einem Freizeitpark, den es in seiner Heimatstadt nicht mehr gibt. Von Utopia aus dem Jahr 2023 stammen drei der fünf Songs hier.</p>
+      <ul class="links" aria-label="Travis Scott im Netz">
+        <li><a href="https://www.instagram.com/travisscott/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCtxdfwb9wfkoGocVUAJ-Bmg" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/0Y5tJX1MQlPlqiwlOH1tJY" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="musiker" id="lou-bega" aria-labelledby="name-lou-bega">
+    <h2 id="name-lou-bega" tabindex="-1">Lou Bega</h2>
+    <ol class="songs" aria-label="Fünf Songs">
+      <li><span>Mambo No. 5</span> <span class="jahr">1999</span></li>
+      <li><span>I Got a Girl</span> <span class="jahr">1999</span></li>
+      <li><span>Angelina</span> <span class="jahr">2001</span></li>
+      <li><span>Sweet Like Cola</span> <span class="jahr">2010</span></li>
+      <li><span>Scatman &amp; Hatman</span> <span class="jahr">2019</span></li>
+    </ol>
+    <div class="tasten">
+      <a class="zurueck" href="#travis-scott" aria-label="Zurück zu Travis Scott"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <a class="weiter" href="#elton-john" aria-label="Weiter zu Elton John"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <span class="stand">3 von 5</span>
+    </div>
+    <div class="bio">
+      <p>David Lubega wurde in München geboren, seine Mutter stammt aus Sizilien, sein Vater aus Uganda. 1999 machte er aus einem Instrumental von Pérez Prado aus dem Jahr 1949 einen Nummer-eins-Hit in vielen Ländern Europas.</p>
+      <ul class="links" aria-label="Lou Bega im Netz">
+        <li><a href="https://www.instagram.com/loubega_official/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@LouBegaofficial" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/46lnlnlU0dXTDpoAUmH6Qx" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="musiker" id="elton-john" aria-labelledby="name-elton-john">
+    <h2 id="name-elton-john" tabindex="-1">Elton John</h2>
+    <ol class="songs" aria-label="Fünf Songs">
+      <li><span>Your Song</span> <span class="jahr">1970</span></li>
+      <li><span>Rocket Man</span> <span class="jahr">1972</span></li>
+      <li><span>Don’t Go Breaking My Heart <small>mit Kiki Dee</small></span> <span class="jahr">1976</span></li>
+      <li><span>I’m Still Standing</span> <span class="jahr">1983</span></li>
+      <li><span>Cold Heart <small>mit Dua Lipa, PNAU Remix</small></span> <span class="jahr">2021</span></li>
+    </ol>
+    <div class="tasten">
+      <a class="zurueck" href="#lou-bega" aria-label="Zurück zu Lou Bega"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <a class="weiter" href="#coldplay" aria-label="Weiter zu Coldplay"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <span class="stand">4 von 5</span>
+    </div>
+    <div class="bio">
+      <p>Reginald Dwight aus Pinner bei London bekam mit sieben Jahren Klavierunterricht. Viele seiner Texte schrieb Bernie Taupin. Die Abschiedstournee endete am 8. Juli 2023 in Stockholm.</p>
+      <ul class="links" aria-label="Elton John im Netz">
+        <li><a href="https://www.instagram.com/eltonjohn/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@EltonJohn" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="musiker" id="coldplay" aria-labelledby="name-coldplay">
+    <h2 id="name-coldplay" tabindex="-1">Coldplay</h2>
+    <ol class="songs" aria-label="Fünf Songs">
+      <li><span>Yellow</span> <span class="jahr">2000</span></li>
+      <li><span>Sparks</span> <span class="jahr">2000</span></li>
+      <li><span>The Scientist</span> <span class="jahr">2002</span></li>
+      <li><span>Viva La Vida</span> <span class="jahr">2008</span></li>
+      <li><span>Something Just Like This <small>mit The Chainsmokers</small></span> <span class="jahr">2017</span></li>
+    </ol>
+    <div class="tasten">
+      <a class="zurueck" href="#elton-john" aria-label="Zurück zu Elton John"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <a class="weiter" href="#the-weeknd" aria-label="Weiter zu The Weeknd"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      <span class="stand">5 von 5</span>
+    </div>
+    <div class="bio">
+      <p>Chris Martin, Jonny Buckland, Guy Berryman und Will Champion fanden 1997 in London zusammen. Bevor sie Coldplay hießen, nannten sie sich Big Fat Noises und dann Starfish.</p>
+      <ul class="links" aria-label="Coldplay im Netz">
+        <li><a href="https://www.instagram.com/coldplay/" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@coldplay" rel="noopener">YouTube</a></li>
+        <li><a href="https://open.spotify.com/artist/4gzpq5DPGxSnKTe4SA8HAU" rel="noopener">Spotify</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="fuss">
+  <p>Inoffizielle Fanseite ohne Verbindung zu den gezeigten Musikern.</p>
+  <ul>
+    <li><a href="impressum.html">Impressum</a></li>
+    <li><a href="datenschutz.html">Datenschutz</a></li>
+    <li><a href="bildnachweise.html">Bildnachweise</a></li>
+  </ul>
+</footer>
+</body>
+</html>
