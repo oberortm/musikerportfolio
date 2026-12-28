@@ -50,8 +50,7 @@ main { flex: 1; }
 .kopf {
   position: relative;
   z-index: 2;
-  padding: 0 var(--rand);
-  min-height: 84px;
+  padding: 10px var(--rand) 4px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -61,11 +60,13 @@ main { flex: 1; }
 .kopf a { text-decoration: none; }
 .marke { font-size: inherit; font-weight: 600; }
 .marke a, .kopf nav a { display: flex; align-items: center; min-height: 44px; }
-.kopf nav { display: flex; flex: 1; align-items: center; }
-.kopf ul { display: flex; gap: 4px; margin: 0 auto; }
-.kopf ul a { padding: 0 16px; border-radius: 22px; color: var(--leise); white-space: nowrap; }
+/* zweite Zeile, darf links und rechts über den Rand hinaus */
+.kopf nav { flex: 0 0 calc(100% + 2 * var(--rand) - 32px); margin: 0 calc(16px - var(--rand)); }
+.kopf ul { display: flex; justify-content: center; gap: 2px; }
+.kopf ul a { padding: 0 11px; font-size: 16px; border-radius: 22px; color: var(--leise); white-space: nowrap; }
 .kopf ul a:hover { background: var(--flaeche); color: var(--tinte); }
 .kopf ul a[aria-current] { background: var(--tinte); color: #fff; }
+.kopf nav > a { position: absolute; top: 10px; right: var(--rand); }
 .kopf nav > a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .menue { display: none; }
 
@@ -86,16 +87,15 @@ main { flex: 1; }
 .fotos figure {
   position: relative;
   flex: 0 0 calc(100vw - 2 * var(--rand));
-  height: clamp(280px, 100dvh - 400px, 500px);
+  height: clamp(280px, 100dvh - 434px, 500px);
   border-radius: var(--radius);
   overflow: hidden;
   scroll-snap-align: center;
   background: var(--flaeche);
 }
 .js .fotos figure:not(.aktiv) { cursor: pointer; }
-.fotos img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.foto-the-weeknd img { object-position: 50% 60%; }
-.foto-elton-john img { object-position: 50% 20%; }
+.fotos img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.foto-abba img { object-position: 50% 35%; }
 .nachweis { position: absolute; right: 16px; bottom: 14px; }
 .nachweis a {
   position: relative;
@@ -112,7 +112,7 @@ main { flex: 1; }
 .nachweis a:hover { background: #000; }
 .nachweis a:focus-visible { outline-color: #fff; outline-offset: 2px; }
 
-/* Texte: mit Skript liegen alle fünf übereinander, ohne Skript untereinander */
+/* Texte: mit Skript liegen alle übereinander, ohne Skript untereinander */
 .texte { padding: 28px var(--rand) 40px; }
 .js .texte { display: grid; }
 .js .musiker { grid-area: 1 / 1; transition: opacity .25s; }
@@ -126,7 +126,7 @@ main { flex: 1; }
 .musiker h2 {
   grid-area: name;
   margin: -2px 0 0 -4px;
-  font-size: clamp(50px, 6.4vw, 92px);
+  font-size: clamp(48px, 4.7vw, 72px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -.045em;
@@ -183,7 +183,7 @@ main { flex: 1; }
 .quelle h2 { margin: 0; }
 .quelle p { margin-top: 6px; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1270px) {
   .js .menue {
     display: block;
     min-height: 44px;
@@ -197,8 +197,8 @@ main { flex: 1; }
     cursor: pointer;
   }
   .js .menue:hover { background: var(--flaeche); }
-  .kopf { min-height: 64px; }
-  .kopf nav { flex: 1 0 100%; flex-direction: column; align-items: stretch; padding-bottom: 12px; }
+  .kopf { min-height: 64px; padding-block: 0; }
+  .kopf nav { flex: 1 0 100%; margin: 0; padding-bottom: 12px; }
   .js .kopf nav {
     position: absolute;
     inset: 100% 0 auto;
@@ -207,12 +207,17 @@ main { flex: 1; }
     box-shadow: 0 24px 32px -16px rgb(0 0 0 / .25);
   }
   .js .menue[aria-expanded="false"] + nav { display: none; }
-  .kopf ul { flex-direction: column; margin: 0; }
-  .kopf ul a, .kopf nav > a { min-height: 48px; margin: 0 -16px; padding: 0 16px; }
+  .kopf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 32px; }
+  .kopf ul a, .kopf nav > a { min-height: 48px; margin: 0 -16px; padding: 0 16px; font-size: inherit; }
+  .kopf nav > a { position: static; }
+}
+
+@media (max-width: 1080px) {
   .musiker {
     grid-template: "name songs" auto "bio songs" auto "tasten songs" 1fr / minmax(0, 1fr) minmax(0, 306px);
     column-gap: 40px;
   }
+  .musiker h2 { font-size: clamp(44px, 5.4vw, 64px); }
   .bio { margin-top: 16px; }
 }
 
@@ -224,8 +229,8 @@ main { flex: 1; }
   .nachweis { left: 10px; right: 10px; bottom: 10px; text-align: center; }
   .nachweis a { padding: 3px 8px; font-size: 13px; line-height: 22px; }
   .texte { padding-top: 18px; }
-  .musiker { grid-template: "name" "songs" "tasten" "bio" / minmax(0, 1fr); }
-  .musiker h2 { font-size: clamp(40px, 12.8vw, 60px); }
+  .musiker { grid-template: "name" auto "songs" auto "tasten" auto "bio" 1fr / minmax(0, 1fr); }
+  .musiker h2 { font-size: clamp(34px, 11.4vw, 60px); }
   .songs { margin-top: 14px; }
   .tasten { padding-top: 14px; }
   .stand { order: -1; margin: 0 auto 0 0; }

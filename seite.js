@@ -29,7 +29,7 @@ if (reihe) {
   let ruhe;
   let umbau = false; // Fenster ändert gerade seine Größe
 
-  // Kopien an beiden Enden, damit nach dem fünften wieder der erste kommt
+  // Kopien an beiden Enden, damit nach dem letzten wieder der erste kommt
   const kopie = (bild) => {
     const k = bild.cloneNode(true);
     k.inert = true;
